@@ -1,0 +1,20 @@
+<resources>
+    <string-array name="parking_options">
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
+
+    <string-array name="difficulty_options">
+        <item>Easy</item>
+        <item>Moderate</item>
+        <item>Hard</item>
+    </string-array>
+
+    <string-array name="filter_options">
+        <item>Tên</item>
+        <item>Địa điểm</item>
+        <item>Ngày</item>
+        <item>Khoảng cách</item>
+    </string-array>
+
+</resources>
