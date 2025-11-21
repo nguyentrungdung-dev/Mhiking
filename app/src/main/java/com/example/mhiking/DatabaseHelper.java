@@ -82,7 +82,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(createHikes);
         db.execSQL(createObs);
 
-        // enable foreign keys on creation (for older Androids)
         db.execSQL("PRAGMA foreign_keys=ON;");
     }
 
@@ -101,7 +100,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // ------------------- CRUD USERS -------------------
+    // CRUD USERS
 
     public boolean registerUser(String username, String password) {
         SQLiteDatabase db = this.getWritableDatabase();
@@ -121,7 +120,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return exists;
     }
 
-    // ------------- Hike CRUD ----------------
+    //  Hike CRUD
 
     public long insertHike(Hike h) {
         SQLiteDatabase db = getWritableDatabase();
@@ -179,7 +178,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public int deleteHike(long id) {
         SQLiteDatabase db = getWritableDatabase();
-        // Observations have foreign key ON DELETE CASCADE; ensure enabled
         return db.delete(TABLE_HIKES, H_COL_ID + "=?", new String[]{String.valueOf(id)});
     }
 
@@ -187,7 +185,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         db.execSQL("DELETE FROM " + TABLE_OBS);
         db.execSQL("DELETE FROM " + TABLE_HIKES);
-        // optional: vacuum
         db.execSQL("VACUUM");
     }
 
@@ -206,7 +203,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return h;
     }
 
-    // ------------- Observation CRUD ----------------
+    // Observation CRUD
 
     public long insertObservation(Observation o) {
         SQLiteDatabase db = getWritableDatabase();
@@ -267,8 +264,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return o;
     }
 
-    // ------------- Search ----------------
-    // Basic substring search by name, and optional filters by location, length range, date
+    //  Searching
+
     public ArrayList<Hike> searchHikes(String nameQuery, String location, Double lengthMin, Double lengthMax, String date) {
         ArrayList<Hike> list = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();

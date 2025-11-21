@@ -7,7 +7,7 @@ public class Observation {
     private String timeOfObservation;
     private String additionalComments;
 
-    // getters & setters
+    // getters setters
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }
     public long getHikeId() { return hikeId; }

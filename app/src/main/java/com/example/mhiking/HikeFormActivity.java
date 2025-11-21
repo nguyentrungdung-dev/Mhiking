@@ -66,20 +66,20 @@ public class HikeFormActivity extends AppCompatActivity {
                 Hike h = collectInputs();
                 // show confirmation
                 new AlertDialog.Builder(this)
-                        .setTitle("Xác nhận chuyến đi")
+                        .setTitle("Confirm")
                         .setMessage(buildSummary(h))
-                        .setPositiveButton("Lưu", (dialog, which) -> {
+                        .setPositiveButton("Save", (dialog, which) -> {
                             if (editingHike == null) {
                                 db.insertHike(h);
-                                Toast.makeText(this, "Đã lưu.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, "Saved.", Toast.LENGTH_SHORT).show();
                             } else {
                                 h.setId(editingHike.getId());
                                 db.updateHike(h);
-                                Toast.makeText(this, "Đã cập nhật.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, "Updated.", Toast.LENGTH_SHORT).show();
                             }
                             finish();
                         })
-                        .setNegativeButton("Chỉnh sửa", null)
+                        .setNegativeButton("Edit", null)
                         .show();
             }
         });
@@ -120,25 +120,25 @@ public class HikeFormActivity extends AppCompatActivity {
 
     private boolean validateInputs() {
         if (TextUtils.isEmpty(etName.getText())) {
-            etName.setError("Bắt buộc");
+            etName.setError("Require");
             return false;
         }
         if (TextUtils.isEmpty(etLocation.getText())) {
-            etLocation.setError("Bắt buộc");
+            etLocation.setError("Require");
             return false;
         }
         if (TextUtils.isEmpty(etDate.getText())) {
-            etDate.setError("Bắt buộc");
+            etDate.setError("Require");
             return false;
         }
         if (TextUtils.isEmpty(etLength.getText())) {
-            etLength.setError("Bắt buộc");
+            etLength.setError("Require");
             return false;
         }
         try {
             Double.parseDouble(etLength.getText().toString());
         } catch (NumberFormatException e) {
-            etLength.setError("Nhập số hợp lệ");
+            etLength.setError("Enter a valid number");
             return false;
         }
         return true;
@@ -166,7 +166,7 @@ public class HikeFormActivity extends AppCompatActivity {
                 + "Length: " + h.getLength() + "\n"
                 + "Difficulty: " + h.getDifficulty() + "\n"
                 + "Description: " + (h.getDescription()==null? "": h.getDescription()) + "\n"
-                + "Custom1: " + (h.getCustomField1()==null? "": h.getCustomField1()) + "\n"
-                + "Custom2: " + (h.getCustomField2()==null? "": h.getCustomField2());
+                + "Guide Name: " + (h.getCustomField1()==null? "": h.getCustomField1()) + "\n"
+                + "Hike Type: " + (h.getCustomField2()==null? "": h.getCustomField2());
     }
 }

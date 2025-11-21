@@ -28,21 +28,21 @@ public class RegisterActivity extends AppCompatActivity {
             String confirm = etConfirm.getText().toString().trim();
 
             if (user.isEmpty() || pass.isEmpty() || confirm.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please enter complete information", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (!pass.equals(confirm)) {
-                Toast.makeText(this, "Mật khẩu không khớp!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Passwords do not match!", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             boolean success = dbHelper.registerUser(user, pass);
             if (success) {
-                Toast.makeText(this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
                 finish();
             } else {
-                Toast.makeText(this, "Tên tài khoản đã tồn tại!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Account name already exists!", Toast.LENGTH_SHORT).show();
             }
         });
     }

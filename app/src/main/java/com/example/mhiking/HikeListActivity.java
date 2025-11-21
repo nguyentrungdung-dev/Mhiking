@@ -40,18 +40,18 @@ public class HikeListActivity extends AppCompatActivity implements HikeAdapter.O
         btnAdd.setOnClickListener(v -> startActivity(new Intent(this, HikeFormActivity.class)));
         btnSearch.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class)));
 
-        btnBack.setOnClickListener(v -> finish()); // Quay lại MainActivity
+        btnBack.setOnClickListener(v -> finish());
 
         btnReset.setOnClickListener(v -> {
             new AlertDialog.Builder(this)
-                    .setTitle("Xác nhận đặt lại")
-                    .setMessage("Bạn có chắc muốn xóa toàn bộ dữ liệu?")
-                    .setPositiveButton("Có", (d, w) -> {
+                    .setTitle("Confirm reset")
+                    .setMessage("Are you sure you want to delete all data?")
+                    .setPositiveButton("Yes", (d, w) -> {
                         db.resetDatabase();
                         loadData();
-                        Toast.makeText(this, "Database đã reset.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Database reseted.", Toast.LENGTH_SHORT).show();
                     })
-                    .setNegativeButton("Không", null)
+                    .setNegativeButton("No", null)
                     .show();
         });
     }
@@ -76,14 +76,14 @@ public class HikeListActivity extends AppCompatActivity implements HikeAdapter.O
     @Override
     public void onItemLongClick(Hike hike) {
         new AlertDialog.Builder(this)
-                .setTitle("Xóa chuyến đi")
-                .setMessage("Xóa: " + hike.getName() + " ?")
-                .setPositiveButton("Xóa", (d, w) -> {
+                .setTitle("Delete hike")
+                .setMessage("Delete: " + hike.getName() + " ?")
+                .setPositiveButton("Delete", (d, w) -> {
                     db.deleteHike(hike.getId());
                     loadData();
-                    Toast.makeText(this, "Đã xóa.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Deleted.", Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 }

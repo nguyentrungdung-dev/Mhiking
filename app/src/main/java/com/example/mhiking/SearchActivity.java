@@ -61,15 +61,15 @@ public class SearchActivity extends AppCompatActivity implements HikeAdapter.OnI
                 tvDistanceRange.setVisibility(View.GONE);
 
                 switch (selected) {
-                    case "Tên":
-                    case "Địa điểm":
-                        etSearchValue.setHint("Nhập " + selected.toLowerCase());
+                    case "Name":
+                    case "Location":
+                        etSearchValue.setHint("Enter " + selected.toLowerCase());
                         etSearchValue.setVisibility(View.VISIBLE);
                         break;
-                    case "Ngày":
+                    case "Date":
                         tvDateSelected.setVisibility(View.VISIBLE);
                         break;
-                    case "Khoảng cách":
+                    case "Distance":
                         etMinLength.setVisibility(View.VISIBLE);
                         etMaxLength.setVisibility(View.VISIBLE);
                         break;
@@ -93,7 +93,7 @@ public class SearchActivity extends AppCompatActivity implements HikeAdapter.OnI
         seekDistance.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                tvDistanceRange.setText("Khoảng cách: " + progress + " km");
+                tvDistanceRange.setText("Distance: " + progress + " km");
             }
 
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
@@ -106,16 +106,16 @@ public class SearchActivity extends AppCompatActivity implements HikeAdapter.OnI
             ArrayList<Hike> results = new ArrayList<>();
 
             switch (type) {
-                case "Tên":
+                case "Name":
                     results = db.searchHikes(etSearchValue.getText().toString(), null, null, null, null);
                     break;
-                case "Địa điểm":
+                case "Location":
                     results = db.searchHikes(null, etSearchValue.getText().toString(), null, null, null);
                     break;
-                case "Ngày":
+                case "Date":
                     results = db.searchHikes(null, null, null, null, tvDateSelected.getText().toString());
                     break;
-                case "Khoảng cách":
+                case "Distance":
                     Double min = etMinLength.getText().toString().isEmpty() ? null : Double.parseDouble(etMinLength.getText().toString());
                     Double max = etMaxLength.getText().toString().isEmpty() ? null : Double.parseDouble(etMaxLength.getText().toString());
                     results = db.searchHikes(null, null, min, max, null);
@@ -123,7 +123,7 @@ public class SearchActivity extends AppCompatActivity implements HikeAdapter.OnI
             }
 
             adapter.setItems(results);
-            Toast.makeText(this, "Tìm thấy " + results.size() + " kết quả", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Found " + results.size() + " result", Toast.LENGTH_SHORT).show();
         });
 
         // Back to main

@@ -18,6 +18,8 @@
         <activity android:name=".ObservationListActivity"/>
         <activity android:name=".ObservationFormActivity"/>
         <activity android:name=".SearchActivity"/>
+        <activity android:name=".LoginActivity"/>
+        <activity android:name=".RegisterActivity"/>
 
         <activity
             android:name=".MainActivity"

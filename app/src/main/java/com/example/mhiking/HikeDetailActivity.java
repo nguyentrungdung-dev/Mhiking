@@ -50,13 +50,13 @@ public class HikeDetailActivity extends AppCompatActivity {
 
         btnDelete.setOnClickListener(v -> {
             new AlertDialog.Builder(this)
-                    .setTitle("Xóa")
-                    .setMessage("Xóa chuyến đi này?")
-                    .setPositiveButton("Xóa", (d,w)-> {
+                    .setTitle("Delete")
+                    .setMessage("Delete hike?")
+                    .setPositiveButton("Delete", (d,w)-> {
                         db.deleteHike(hikeId);
                         finish();
                     })
-                    .setNegativeButton("Hủy", null)
+                    .setNegativeButton("Cancel", null)
                     .show();
         });
 

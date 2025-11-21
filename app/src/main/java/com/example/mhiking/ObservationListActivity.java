@@ -50,7 +50,7 @@ public class ObservationListActivity extends AppCompatActivity implements Observ
 
     @Override
     public void onItemClick(Observation o) {
-        // open edit
+
         Intent i = new Intent(this, ObservationFormActivity.class);
         i.putExtra("observationId", o.getId());
         i.putExtra("hikeId", hikeId);

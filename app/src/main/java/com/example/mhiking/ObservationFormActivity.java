@@ -43,7 +43,6 @@ public class ObservationFormActivity extends AppCompatActivity {
                 etComments.setText(editing.getAdditionalComments());
             }
         } else {
-            // default time = now
             etTime.setText(getNowString());
         }
 
@@ -51,7 +50,7 @@ public class ObservationFormActivity extends AppCompatActivity {
 
         btnSave.setOnClickListener(v -> {
             if (TextUtils.isEmpty(etObservation.getText())) {
-                etObservation.setError("Bắt buộc");
+                etObservation.setError("Required");
                 return;
             }
             Observation o = new Observation();
@@ -61,11 +60,11 @@ public class ObservationFormActivity extends AppCompatActivity {
             o.setAdditionalComments(etComments.getText().toString().trim());
             if (editing == null) {
                 db.insertObservation(o);
-                Toast.makeText(this, "Đã thêm quan sát", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Added observation", Toast.LENGTH_SHORT).show();
             } else {
                 o.setId(editing.getId());
                 db.updateObservation(o);
-                Toast.makeText(this, "Đã cập nhật", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Updated", Toast.LENGTH_SHORT).show();
             }
             finish();
         });

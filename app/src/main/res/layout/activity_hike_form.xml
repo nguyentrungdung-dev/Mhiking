@@ -2,9 +2,15 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="#D0E3FF">
+    android:layout_height="match_parent"
+    android:background="#D0E3FF">
 
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#FFF9F0">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:background="#FFF9F0">
 
         <EditText android:id="@+id/etName" android:hint="Hike Name" android:layout_width="match_parent" android:layout_height="wrap_content"/>
         <EditText android:id="@+id/etLocation" android:hint="Location" android:layout_width="match_parent" android:layout_height="wrap_content"/>

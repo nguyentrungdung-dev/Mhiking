@@ -11,10 +11,10 @@
     </string-array>
 
     <string-array name="filter_options">
-        <item>Tên</item>
-        <item>Địa điểm</item>
-        <item>Ngày</item>
-        <item>Khoảng cách</item>
+        <item>Name</item>
+        <item>Location</item>
+        <item>Date</item>
+        <item>Distance</item>
     </string-array>
 
 </resources>
